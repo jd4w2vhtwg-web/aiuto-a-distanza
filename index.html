@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aiuto a distanza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: affettuosa e calma, un foglio di istruzioni scritto da un figlio alla mamma
+   IDEA: il biglietto con i passi numerati attaccato vicino al computer, da spuntare uno alla volta
+   PICTURE: due computer uniti da un filo con un cuore, il percorso dei passi sotto
+   COLOUR and TYPE: bianco, blu notte per il testo, giallo sole per i pulsanti; Atkinson Hyperlegible grande
+   LAYOUT: una sola colonna larga, un passo per riquadro, pulsanti enormi */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1724);--ink:light-dark(#13213a,#eef2f8);--soft:light-dark(#5a6780,#a9b4c7);--card:light-dark(#f3f6fb,#18233a);--line:light-dark(#d5dceb,#2b3955);--sun:#ffc83d;--sunink:#13213a;--ok:light-dark(#1f7a4d,#5fd39a);--blue:light-dark(#2453c7,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.55 "Atkinson Hyperlegible",Verdana,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:44px 0 6px}
+.intro{font-size:22px;margin:0 0 8px}
+.hero{display:block;width:100%;height:auto;max-height:230px;margin:4px 0 8px}
+.phone{display:none;background:#ffe9a8;color:#13213a;border-radius:16px;padding:16px 20px;font-weight:700;margin:12px 0}
+.phone.show{display:block}
+.prog{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;border-bottom:2px solid var(--line)}
+.bar{height:14px;border-radius:9px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.prog p{margin:6px 0 0;font-size:17px;color:var(--soft)}
+.note{background:var(--card);border-radius:16px;padding:16px 20px;margin:18px 0}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border:3px solid transparent;border-radius:20px;padding:20px;margin:16px 0;transition:border-color .3s,opacity .3s}
+.step.done{border-color:var(--ok);opacity:.75}
+.num{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:28px;font-weight:700}
+.step.done .num{background:var(--ok)}
+.step h3{font-size:24px;line-height:1.2;margin:8px 0 6px}
+.step p{margin:6px 0}
+.say{display:inline-block;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--sun);color:var(--sunink);text-decoration:none;font-weight:700;font-size:22px;border-radius:14px;padding:16px 26px;margin:10px 0 4px;min-height:60px;box-shadow:0 4px 0 #c99400}
+.dl:hover{filter:brightness(1.05)}.dl:focus-visible,.tick:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.tick{margin-top:12px;font:inherit;font-size:19px;font-weight:700;min-height:52px;padding:10px 20px;border-radius:12px;border:3px solid var(--ok);background:var(--bg);color:var(--ok);cursor:pointer}
+.step.done .tick{background:var(--ok);color:var(--bg)}
+.stop{border-left:8px solid var(--sun)}
+.end{text-align:center;background:var(--card);border-radius:20px;padding:28px 20px;margin-top:36px}
+.end strong{font-size:28px;display:block;margin-bottom:6px}
+.small{font-size:16px;color:var(--soft)}
+@media(max-width:600px){body{font-size:18px}.step{grid-template-columns:minmax(0,1fr)}.num{width:48px;height:48px;font-size:24px}.dl{font-size:20px;width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.bar i,.step{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="phone" id="phone">Stai guardando dal telefono. Questa pagina va aperta sul computer, perché i programmi si scaricano lì.</p>
+
+  <svg class="hero" viewBox="0 0 640 200" role="img" aria-label="Il tuo computer e quello di Giacomo collegati da un filo con un cuore">
+    <defs><linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ff"/><stop offset="1" stop-color="#8fb0ff"/></linearGradient></defs>
+    <g id="pc">
+      <rect x="0" y="0" width="170" height="112" rx="12" fill="#13213a"/>
+      <rect x="10" y="10" width="150" height="88" rx="6" fill="url(#sc)"/>
+      <rect x="70" y="112" width="30" height="26" fill="#13213a"/>
+      <rect x="40" y="136" width="90" height="12" rx="6" fill="#13213a"/>
+      <ellipse cx="85" cy="160" rx="70" ry="7" fill="#13213a" opacity=".12"/>
+    </g>
+    <use href="#pc" x="40" y="20"/>
+    <use href="#pc" x="430" y="20"/>
+    <path d="M220 76 C 280 20, 360 132, 420 76" fill="none" stroke="#ffc83d" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+    <path d="M320 64 c -10 -16 -34 -8 -26 10 c 5 10 26 24 26 24 s 21 -14 26 -24 c 8 -18 -16 -26 -26 -10z" fill="#ff5c6c"/>
+    <text x="125" y="196" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">il tuo computer</text>
+    <text x="515" y="196" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">Giacomo</text>
+  </svg>
+
+  <h1>Ciao Vale, così ti aiuto dal mio computer</h1>
+  <p class="intro">Ci vogliono circa 10 minuti. Fai un passo alla volta e, quando l'hai fatto, premi <b>Fatto</b>.</p>
+
+  <div class="prog" aria-live="polite"><div class="bar"><i id="bar"></i></div><p id="ptxt">0 passi fatti su 8</p></div>
+
+  <div class="note">Prima di iniziare: computer acceso e collegato a internet. Se qualcosa ti sembra strano, <b>non preoccuparti</b>: chiudi tutto e chiamami.</div>
+
+  <h2>Parte 1 · Il programma per aiutarti a distanza</h2>
+  <p class="small">Si chiama RustDesk. È gratis e mi fa vedere il tuo schermo solo quando me lo dai tu.</p>
+  <div id="p1"></div>
+
+  <h2>Parte 2 · Il collegamento sicuro</h2>
+  <p class="small">Si chiama Tailscale. Collega il tuo computer al mio in modo protetto.</p>
+  <div id="p2"></div>
+
+  <div class="end" id="end">
+    <strong>Hai finito, grazie!</strong>
+    Lascia il computer acceso: al resto penso io da casa mia.
+  </div>
+  <p class="small" style="text-align:center;margin-top:18px">Pagina preparata da Giacomo · 2 dicembre 2026</p>
+</div>
+
+<script>
+{
+const RD='https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.msi';
+const TS='https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe';
+const p1=[
+ {t:'Scarica RustDesk',b:`<p>Premi il pulsante giallo. Il programma si scarica da solo.</p><a class="dl" href="${RD}" target="_blank" rel="noopener">⬇ Scarica RustDesk</a><p class="small">In alto a destra compare una freccia: è il download.</p>`},
+ {t:'Apri il file scaricato',b:`<p>Premi la freccia in alto a destra e poi <span class="say">Apri file</span>.</p><p>Se Windows chiede <i>«Vuoi consentire a questa app di apportare modifiche?»</i> premi <span class="say">Sì</span>.</p>`},
+ {t:'Installa senza cambiare niente',b:`<p>Premi sempre <span class="say">Next</span> (avanti), poi <span class="say">Install</span>, e alla fine <span class="say">Finish</span>.</p><p>Se Windows chiede di nuovo il permesso, premi <span class="say">Sì</span>.</p>`},
+ {t:'Apri RustDesk',b:`<p>Sul desktop c'è una nuova icona blu: <b>RustDesk</b>. Aprila con due clic.</p><p>A sinistra vedi due cose: <b>ID</b> (un numero lungo) e <b>Password</b>.</p>`},
+ {t:'Mandami una foto',c:'stop',b:`<p>Con il telefono fai una <b>foto alla parte sinistra</b> della finestra, dove ci sono ID e Password, e mandamela su WhatsApp.</p><p><b>Lascia RustDesk aperto</b>, non chiuderlo.</p>`}
+];
+const p2=[
+ {t:'Scarica Tailscale',b:`<a class="dl" href="${TS}" target="_blank" rel="noopener">⬇ Scarica Tailscale</a><p class="small">Come prima: la freccia in alto a destra mostra il download.</p>`},
+ {t:'Installalo',b:`<p>Freccia in alto a destra → <span class="say">Apri file</span> → se chiede il permesso <span class="say">Sì</span>.</p><p>Metti la spunta su <span class="say">I agree to the license terms</span> (accetto), poi premi <span class="say">Install</span> e alla fine <span class="say">Close</span>.</p>`},
+ {t:'Non accedere: ci penso io',c:'stop',b:`<p>Se si apre una pagina o una finestra che chiede di <b>accedere</b> (<span class="say">Log in</span> o <span class="say">Sign in</span>), <b>non scrivere niente</b>: chiudila.</p><p>L'accesso lo faccio io, collegandomi a distanza.</p>`}
+];
+const all=[...p1,...p2],KEY='guida-mamma-v1';
+let done=[];try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const card=(s,i)=>`<section class="step ${s.c||''}" id="s${i}"><div class="num">${i+1}</div><div><h3>${s.t}</h3>${s.b}<button class="tick" data-i="${i}" type="button">Fatto</button></div></section>`;
+document.getElementById('p1').innerHTML=p1.map((s,i)=>card(s,i)).join('');
+document.getElementById('p2').innerHTML=p2.map((s,i)=>card(s,i+p1.length)).join('');
+const paint=()=>{
+  all.forEach((_,i)=>{const el=document.getElementById('s'+i),on=done.includes(i);el.classList.toggle('done',on);el.querySelector('.tick').textContent=on?'✓ Fatto':'Fatto'});
+  document.getElementById('bar').style.width=(done.length/all.length*100)+'%';
+  document.getElementById('ptxt').textContent=done.length===all.length?'Tutto fatto!':`${done.length} passi fatti su ${all.length}`;
+};
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest('.tick');if(!b)return;
+  const i=+b.dataset.i;done=done.includes(i)?done.filter(x=>x!==i):[...done,i];
+  try{localStorage.setItem(KEY,JSON.stringify(done))}catch(err){}
+  paint();
+  const nx=document.getElementById('s'+(i+1));if(done.includes(i)&&nx)nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+});
+if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))document.getElementById('phone').classList.add('show');
+paint();
+}
+</script>
+</body>
+</html>
